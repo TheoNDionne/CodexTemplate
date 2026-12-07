@@ -139,10 +139,8 @@ labelsep  = space
 % Main font switches based on documentclass
 \makeatletter
 \@ifclassloaded{book}{ %%% BOOK %%%
-    \setmainfont{EB Garamond}[ % EB Garamond
+    \setmainfont{Libertinus Serif}[ % EB Garamond
         Ligatures   = TeX, % ligatures
-        OpticalSize = On, % optical weight adjustment
-        % Numbers     = OldStyle, % can be a little hard to read
         SmallCapsFeatures = {LetterSpace=5} % Adds spaces for small caps
     ]
 }{
@@ -170,14 +168,11 @@ labelsep  = space
 %                  Fonts (Math)                 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\setmathfont{XCharter Math}[ % nice Charter (near) universal math font
-    % Scale=MatchLowercase % set scale
-]
+\setmathfont{Libertinus Math}
 \setmathfont{Latin Modern Math}[ % A few swaps and additions
     range = {\dagger, \ddagger, \mathcal}, % less dramatic daggers and distinct mathcal
-    % Scale=MatchLowercase % set scale
+    % Scale = MatchLowercase % set scale
 ]
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                     Tables                    %
