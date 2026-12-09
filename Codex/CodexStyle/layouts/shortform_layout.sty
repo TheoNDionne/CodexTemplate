@@ -11,14 +11,17 @@
 %-------------------Sections--------------------
 
 %%% Sections
-\titleformat{\section}{\vspace{0mm plus 2cm}\addpenalty{-1000}\color{MainColor}\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\section}{\vspace{0mm plus 2cm}\addpenalty{-1000}\color{MainColor}\sffamily\Large\bfseries}{\thesection}{1em}{}
 [{\color{MainColor}\titlerule[1.5pt]}]
 
 %%% Subsections
-\titleformat{\subsection}{\addpenalty{-500}\color{MainColor}\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsection}{\addpenalty{-500}\color{MainColor}\sffamily\large\bfseries}{\thesubsection}{1em}{}
 
 %%% Subsubsections
-\titleformat{\subsubsection}{\penalty-500\vspace{0pt plus 2pt}\bfseries}{\thesubsubsection}{1em}{}[\vspace{-14pt}]
+\titleformat{\subsubsection}{\penalty-500\vspace{0pt plus 2pt}\sffamily\bfseries}{\thesubsubsection}{1em}{}[\vspace{-14pt}]
+
+%-------------------Captions--------------------
+\captionsetup{labelfont={bf,sf}}
 
 %--------------General Page Layout--------------
 \geometry{ % margins and page layout
