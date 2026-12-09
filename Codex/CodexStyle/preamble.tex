@@ -46,13 +46,12 @@
 \usepackage[x11names]{xcolor} % adds in typical color features
 \usepackage{\CodexColorTheme} % choose a style (set in control panel)
 
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %               General Packages                %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage{setspace}  % line spacing
-% \usepackage{microtype} % small typography tweaks
+\usepackage{microtype} % small typography tweaks
 \usepackage{graphicx}  % figure insertion
 \usepackage{subfig}	   % allows for subfigures MIGRATE TO A MODERN PACKAGE MAYBE
 \usepackage{geometry}  % document geometry
@@ -82,9 +81,9 @@ labelsep  = space
 \hypersetup{
     colorlinks=true,         % colorize links
     breaklinks=true,         % carriage return for long links
-    urlcolor=URLColor,       % hyperlink url color
-    linkcolor=LinkColor,     % internal link color
-    citecolor=CiteColor,     % citation link color
+    urlcolor=URLColor,       % hyperlink url color (FROM COLORTHEME)
+    linkcolor=LinkColor,     % internal link color (FROM COLORTHEME)
+    citecolor=CiteColor,     % citation link color (FROM COLORTHEME)
     bookmarksopen=true,      % opens pdf bookmarks in the beginning
 }
 
@@ -133,45 +132,26 @@ labelsep  = space
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage{fontspec} % Finer font selection (requires Lua/XeLaTeX)
-\usepackage{unicode-math}[ % Finer math font selection
+\usepackage[
+    math-style = TeX % standard italic math
+    bold-style = TeX % standatd bold italic math
+]{unicode-math}
+
+\setmainfont{Libertinus Serif}[ % Libertinus Serif for main
+    SmallCapsFeatures = {LetterSpace=5} % Adds spaces for small caps
+]
+\setsansfont{XCharter}[ % Charter as a "sans font"
+]
+\setmonofont{Courier Prime}[ % Courier Prime looks pretty
+    Scale=MatchLowercase
 ]
 
-% Main font switches based on documentclass
-\makeatletter
-\@ifclassloaded{book}{ %%% BOOK %%%
-    \setmainfont{Libertinus Serif}[ % EB Garamond
-        Ligatures   = TeX, % ligatures
-        SmallCapsFeatures = {LetterSpace=5} % Adds spaces for small caps
-    ]
-}{
-\@ifclassloaded{article}{ %%% ARTICLE %%%
-    % \setmainfont{Libertinus Serif}[ % Libertinus in short documents
-    %     Ligatures = TeX,
-    %     Kerning   = On,
-    % ]
-    \setmainfont{XCharter}[ % XCharter in short documents
-    ]
-}{
-\@ifclassloaded{beamer}{ %%% BEAMER %%%
-    \setmainfont{XCharter}[ % XCharter in short documents
-    ]
-    \setsansfont{Open Sans}
-}{ %%% ELSE %%%
-    \PackageError{mydoc} % throws an error
-        {Unsupported document class!}
-        {`book` -> longform, `article` -> shortform, `beamer` -> presentation}
-}}}
-\makeatother
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                  Fonts (Math)                 %
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\setmathfont{Libertinus Math}
+\setmathfont{Libertinus Math}[
+    StylisticSet = 8 % slanted integrals
+]
 \setmathfont{Latin Modern Math}[ % A few swaps and additions
     range = {\dagger, \ddagger, \mathcal}, % less dramatic daggers and distinct mathcal
-    % Scale = MatchLowercase % set scale
+    Scale = MatchUppercase % set scale
 ]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
