@@ -1,6 +1,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-%                                                      PREAMBLE.STY
+%                                                      preamble.tex
 %
 % Elements configured here:
 %
@@ -72,20 +72,7 @@ labelsep  = space
     sorting  = none,
     backref  = true
 ]{biblatex}
-\usepackage{hyperref}[ % hyperref with some setup
-    hyperindex  = true,
-    bookmarks   = true,
-    pdfa
-]
-% more hyperref options
-\hypersetup{
-    colorlinks=true,         % colorize links
-    breaklinks=true,         % carriage return for long links
-    urlcolor=URLColor,       % hyperlink url color (FROM COLORTHEME)
-    linkcolor=LinkColor,     % internal link color (FROM COLORTHEME)
-    citecolor=CiteColor,     % citation link color (FROM COLORTHEME)
-    bookmarksopen=true,      % opens pdf bookmarks in the beginning
-}
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -103,7 +90,7 @@ labelsep  = space
 \@ifclassloaded{beamer}{ %%% BEAMER %%%
     \usepackage{CodexStyle/layouts/presentation_layout} % load presentation
 }{
-    \PackageError{mydoc}
+    \PackageError{Document Class}
         {Unsupported document class!}
         {`book` -> longform, `article` -> shortform, `beamer` -> presentation}
 }}}
@@ -199,3 +186,22 @@ labelsep  = space
 
 \usepackage{CodexStyle/layouts/tikzstyles}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatletter
+\@ifpackageloaded{hyperref}{}{% beamer already loads hyperref
+    \usepackage[
+        hyperindex = true,
+        bookmarks  = true,
+        pdfa
+    ]{hyperref}
+}
+\makeatother
+% more hyperref options
+\hypersetup{
+    colorlinks=true,         % colorize links
+    breaklinks=true,         % carriage return for long links
+    urlcolor=URLColor,       % hyperlink url color (FROM COLORTHEME)
+    linkcolor=LinkColor,     % internal link color (FROM COLORTHEME)
+    citecolor=CiteColor,     % citation link color (FROM COLORTHEME)
+    bookmarksopen=true,      % opens pdf bookmarks in the beginning
+}
